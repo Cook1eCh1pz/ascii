@@ -1,0 +1,44 @@
+{
+  "name": "asc-ascii-art",
+  "version": "1.0.0",
+  "description": "ASC// - Image, Video & GIF to Animated ASCII Art",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "dependencies": {
+    "gifuct-js": "^2.1.2"
+  },
+  "build": {
+    "appId": "com.asc.ascii-art",
+    "productName": "ASC// ASCII Art",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app.html",
+      "icon.png",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.png",
+      "signAndEditExecutable": false
+    }
+  }
+}
